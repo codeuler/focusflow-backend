@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",              /* Permite usar "import/export" modernos */
+    "moduleResolution": "NodeNext",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "strict": true,
+    "esModuleInterop": true,           /* Evita problemas al importar librerías viejas */
+    "skipLibCheck": true,              /* Acelera la compilación saltando chequeos de librerías externas */
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"],             /* Solo compila lo que esté en la carpeta src */
+  "exclude": ["node_modules", "**/*.spec.ts"]
+}
