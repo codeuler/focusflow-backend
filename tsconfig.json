@@ -8,7 +8,9 @@
     "strict": true,
     "esModuleInterop": true,           /* Evita problemas al importar librerías viejas */
     "skipLibCheck": true,              /* Acelera la compilación saltando chequeos de librerías externas */
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true
   },
   "include": ["src/**/*"],             /* Solo compila lo que esté en la carpeta src */
   "exclude": ["node_modules", "**/*.spec.ts"]
