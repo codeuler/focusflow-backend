@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+model User {
+  id String @id @default(uuid())
+  email String @unique
+  name String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  tasks Task[]
+
+  @@map("users")
+}
+
+model Task {
+  id String @id @default(uuid())
+  title String
+  description String?
+  importance Int @default(1)
+  status TaskStatus @default(PENDING)
+  isRecurring Boolean @default(false) @map("is_recurring")
+  dueDate DateTime @map("due_date")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  userId String @map("user_id")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  links TaskLink[]
+
+  @@map("tasks")
+}
+
+model TaskLink {
+  id String @id @default(uuid())
+  url String
+  label String
+
+  taskId String @map("task_id")
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@map("task_links")
+}

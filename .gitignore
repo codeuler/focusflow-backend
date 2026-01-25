@@ -24,6 +24,7 @@ logs/
 # Base de Datos y Prisma
 /prisma/*.db
 /prisma/*.db-journal
+/src/generated/prisma
 
 # Sistema Operativo
 .DS_Store
