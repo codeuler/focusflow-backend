@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import { prisma } from '../lib/database';
-import { RegisterSchema, RegistrerSchema } from '../schemas/auth.schema';
+import { LoginSchema, RegistrerSchema } from '../schemas/auth.schema';
+import jwt from 'jsonwebtoken';
 
 export const createUser = async (data: RegistrerSchema) => {
     // Verificar si el usuario ya existe
@@ -30,4 +31,48 @@ export const createUser = async (data: RegistrerSchema) => {
             createdAt: true
         }
     })
+}
+
+export const loginUser = async (loginSchema: LoginSchema) => {
+    const email = loginSchema.email;
+    const password = loginSchema.password;
+    // Buscar si el usuario existe
+    const user = await prisma.user.findUnique({
+        "where":{email}
+    });
+
+    if (!user) {
+        console.error(`[auth.services]: Intento de login con correo inexistente -> ${email}`);
+        throw new Error("NO_EXISTE_USUARIO");
+    }
+
+    if (!user.password) {
+        console.error(`[auth.service]: Intento de login con usuario sin contraseña`);
+        throw new Error("NO_EXISTE_PASS");
+    }
+
+    // Comparar las contraseñas
+    const match = await bcrypt.compare(password, user.password);
+
+    if (!match) {
+        console.error(`[auth.service]: Intento de login, no coincide la contraseña`);
+        throw new Error("CONTRASEÑA_INCORRECTA");
+    }
+
+    // Generar el token
+    const token = jwt.sign({
+        userId: user.id,
+        email: user.email
+    },process.env.JWT_SERVICE!,
+    {
+        expiresIn: "1h"
+    });
+
+    return { token,
+        user: {
+            id: user.id,
+            email: user.email,
+            name: user.name
+        }
+    };
 }
